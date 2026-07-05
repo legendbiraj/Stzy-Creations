@@ -3,27 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stzy Creations | Portfolio</title>
+    <title>CursorReach | Future of Web & AI</title>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Space Grotesk for sci-fi look & Inter for clean text -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     
     <style>
-        /* ==========================================================================
-           CORE STYLES & RESET
-           ========================================================================== */
         :root {
-            --bg-base: #03000a;
-            --bg-card: #0b0713;
-            --border-glass: rgba(255, 255, 255, 0.05);
-            --primary: #8b5cf6;
-            --primary-glow: rgba(139, 92, 246, 0.3);
-            --text-main: #ffffff;
+            --bg: #05050a;
+            --surface: rgba(11, 11, 23, 0.6);
+            --surface-bright: rgba(20, 20, 40, 0.8);
+            --border: rgba(255, 255, 255, 0.05);
+            --border-glow: rgba(168, 85, 247, 0.2);
+            --primary: #a855f7; /* Cyber Purple */
+            --secondary: #06b6d4; /* Electric Cyan */
+            --text: #f8fafc;
             --text-muted: #94a3b8;
-            --font-heading: 'Space Grotesk', sans-serif;
-            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --font-head: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
         }
 
         * {
@@ -34,39 +33,46 @@
 
         html {
             scroll-behavior: smooth;
-            background-color: var(--bg-base);
-            color: var(--text-main);
+            background-color: var(--bg);
+            color: var(--text);
             font-family: var(--font-body);
         }
 
         body {
             overflow-x: hidden;
-            padding-top: 80px;
+            background: radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 70%, rgba(6, 118, 212, 0.1) 0%, transparent 50%);
         }
 
         .container {
-            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
+        /* FUTURISTIC GLOW BACKGROUNDS */
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: -1;
+            pointer-events: none;
         }
 
-        /* NAVBAR */
+        /* HEADER & NAV */
         .header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(3, 0, 10, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glass);
+            background: rgba(5, 5, 10, 0.75);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
             z-index: 1000;
-            padding: 20px 0;
+            padding: 16px 0;
         }
 
         .nav-container {
@@ -76,379 +82,363 @@
         }
 
         .logo {
-            font-family: var(--font-heading);
-            font-size: 1.4rem;
+            font-family: var(--font-head);
+            font-size: 1.5rem;
             font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--text) 40%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .logo-icon {
-            width: 24px;
-            height: 24px;
-            background: linear-gradient(135deg, #a855f7, #6366f1);
-            border-radius: 6px;
+        .logo-mark {
+            width: 14px;
+            height: 14px;
+            background: var(--secondary);
+            transform: rotate(45deg);
+            box-shadow: 0 0 12px var(--secondary);
         }
 
         .nav-menu {
             display: flex;
-            gap: 24px;
+            gap: 32px;
         }
 
         .nav-link {
             font-size: 0.9rem;
             color: var(--text-muted);
+            text-decoration: none;
             transition: color 0.3s;
+            font-weight: 500;
         }
 
-        .nav-link:hover, .nav-link.active {
-            color: #fff;
+        .nav-link:hover {
+            color: var(--text);
         }
 
-        /* BUTTONS */
+        /* MODERN TECH BUTTONS */
         .btn {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            padding: 10px 20px;
-            border-radius: 8px;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 6px;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: all 0.3s ease;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             cursor: pointer;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #a855f7, #6366f1);
-            color: #fff;
-            box-shadow: 0 4px 15px var(--primary-glow);
+            background: var(--text);
+            color: var(--bg);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
         }
 
-        .btn-outline {
-            border: 1px solid var(--border-glass);
-            background: rgba(255, 255, 255, 0.02);
-            color: #fff;
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
         }
 
-        .btn-outline:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: rgba(255, 255, 255, 0.2);
+        .btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
             transform: translateY(-2px);
         }
 
         /* HERO SECTION */
         .hero {
-            padding: 80px 0;
+            padding: 180px 0 100px 0;
             position: relative;
         }
 
         .hero-grid {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
-            gap: 40px;
+            gap: 60px;
             align-items: center;
         }
 
         .hero-tag {
-            color: #a855f7;
-            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 16px;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
         }
 
         .hero-title {
-            font-family: var(--font-heading);
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-family: var(--font-head);
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
             font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 20px;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
         }
 
         .hero-title span {
-            background: linear-gradient(135deg, #a855f7, #6366f1);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .hero-desc {
             color: var(--text-muted);
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             line-height: 1.6;
-            margin-bottom: 32px;
-            max-width: 500px;
+            margin-bottom: 40px;
+            max-width: 520px;
         }
 
         .hero-btns {
             display: flex;
             gap: 16px;
-            margin-bottom: 48px;
         }
 
-        /* Tools Row */
-        .tools-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            margin-bottom: 16px;
-        }
-
-        .tools-row {
-            display: flex;
-            gap: 16px;
-        }
-
-        .tool-icon {
-            width: 40px;
-            height: 40px;
-            background: #0f0b1a;
-            border: 1px solid var(--border-glass);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .hero-visual {
-            display: flex;
-            justify-content: center;
+        /* TECH CANVAS VISUAL */
+        .hero-canvas {
             position: relative;
-        }
-
-        .glowing-s {
-            width: 280px;
-            height: 280px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+            height: 400px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: var(--font-heading);
-            font-size: 12rem;
-            font-weight: 800;
-            color: #a855f7;
-            text-shadow: 0 0 40px rgba(168, 85, 247, 0.6);
-            animation: float 4s infinite ease-in-out;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* ABOUT SECTION */
-        .about {
-            padding: 80px 0;
-        }
-
-        .about-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 24px;
-            padding: 40px;
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr 1fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-img-box {
+        .tech-matrix {
             position: relative;
-            background: linear-gradient(135deg, #2e1065, #0f172a);
-            border-radius: 16px;
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .about-img-box .avatar {
-            font-size: 4rem;
-        }
-
-        .status-badge {
-            position: absolute;
-            bottom: 12px;
-            left: 12px;
-            background: rgba(0, 0, 0, 0.6);
-            backdrop-filter: blur(4px);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background: #22c55e;
+            width: 320px;
+            height: 320px;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
             border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
-        }
-
-        .about-tag {
-            color: #a855f7;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .about-title {
-            font-family: var(--font-heading);
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            line-height: 1.3;
-        }
-
-        .about-title span {
-            color: #a855f7;
-        }
-
-        .about-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-
-        .stats-list {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            padding-left: 20px;
-            border-left: 1px solid var(--border-glass);
-        }
-
-        .stat-item {
             display: flex;
             align-items: center;
-            gap: 16px;
+            justify-content: center;
+            animation: spin 40s linear infinite;
         }
 
-        .stat-icon {
-            font-size: 1.5rem;
-            color: #a855f7;
+        .tech-matrix::before {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 50%;
         }
 
-        .stat-info h4 {
-            font-size: 1.3rem;
-            font-family: var(--font-heading);
+        .tech-core {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: pulse 4s ease-in-out infinite;
         }
 
-        .stat-info p {
+        @keyframes spin { 100% { transform: rotate(30deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.3); opacity: 0.9; } }
+
+        /* ABOUT / INFO BLOCK */
+        .about {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about-glass {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 60px;
+        }
+
+        .about-heading-mini {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .about-text h2 {
+            font-family: var(--font-head);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        .grid-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .stat-card {
+            border-left: 2px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .stat-card h3 {
+            font-family: var(--font-head);
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-card p {
             font-size: 0.85rem;
             color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        /* PROJECTS SECTION */
+        /* PREMIUM PROJECTS INTERFACE */
         .projects {
-            padding: 80px 0;
+            padding: 100px 0;
         }
 
-        .projects-header {
+        .projects-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-bottom: 40px;
+            margin-bottom: 50px;
         }
 
-        .section-title {
-            font-family: var(--font-heading);
-            font-size: 2.2rem;
+        .projects-top h2 {
+            font-family: var(--font-head);
+            font-size: 2.8rem;
+            letter-spacing: -1px;
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 32px;
         }
 
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
+        .project-node {
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
-            transition: transform 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .project-img {
-            height: 200px;
-            background: linear-gradient(45deg, #1e1b4b, #311042);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
         }
 
-        .project-badge {
+        .project-node:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255, 255, 255, 0.15);
+            background: var(--surface-bright);
+        }
+
+        .node-preview {
+            height: 220px;
+            background: #090914;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+
+        .node-tag {
             position: absolute;
-            bottom: 12px;
-            left: 12px;
-            background: rgba(0,0,0,0.6);
+            top: 16px;
+            left: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
             padding: 4px 10px;
-            border-radius: 12px;
+            border-radius: 4px;
             font-size: 0.75rem;
+            color: var(--text-muted);
         }
 
-        .project-body {
-            padding: 20px;
+        .node-content {
+            padding: 24px;
         }
 
-        .project-body h3 {
-            font-family: var(--font-heading);
-            font-size: 1.2rem;
+        .node-content h3 {
+            font-family: var(--font-head);
+            font-size: 1.3rem;
             margin-bottom: 8px;
         }
 
-        .project-body p {
+        .node-content p {
             color: var(--text-muted);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             line-height: 1.5;
         }
 
-        /* FOOTER */
+        /* FOOTER / TERMINAL CLOSURE */
         .footer {
-            background: #020006;
-            border-top: 1px solid var(--border-glass);
-            padding: 60px 0 30px 0;
-            margin-top: 60px;
+            background: #020205;
+            border-top: 1px solid var(--border);
+            padding: 80px 0 40px 0;
+            margin-top: 80px;
         }
 
-        .footer-grid {
+        .footer-main {
             display: grid;
-            grid-template-columns: 1.5fr repeat(3, 1fr);
+            grid-template-columns: 1.5fr repeat(2, 1fr) 1.2fr;
             gap: 40px;
-            margin-bottom: 40px;
+            margin-bottom: 60px;
         }
 
-        .footer-brand p {
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-info p {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-top: 12px;
-            max-width: 260px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            max-width: 300px;
         }
 
-        .footer-col h4 {
-            font-family: var(--font-heading);
-            font-size: 1rem;
-            margin-bottom: 16px;
+        .footer-group h4 {
+            font-family: var(--font-head);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--text);
         }
 
         .footer-links {
@@ -456,189 +446,183 @@
         }
 
         .footer-links li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
         .footer-links a {
             color: var(--text-muted);
-            font-size: 0.85rem;
-            transition: color 0.3s;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.2s;
         }
 
         .footer-links a:hover {
-            color: #fff;
+            color: var(--text);
         }
 
-        .footer-bottom {
+        .cta-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .cta-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .footer-credits {
             text-align: center;
             padding-top: 30px;
-            border-top: 1px solid var(--border-glass);
+            border-top: 1px solid var(--border);
             font-size: 0.8rem;
-            color: var(--text-muted);
+            color: rgba(255, 255, 255, 0.2);
+            font-family: var(--font-head);
         }
 
-        /* RESPONSIVE */
+        /* RESPONSIVE LAYOUTS */
         @media (max-width: 968px) {
             .hero-grid { grid-template-columns: 1fr; text-align: center; }
             .hero-desc { margin-left: auto; margin-right: auto; }
             .hero-btns { justify-content: center; }
-            .tools-row { justify-content: center; }
-            .about-card { grid-template-columns: 1fr; text-align: center; }
-            .stats-list { padding-left: 0; border-left: none; align-items: center; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .hero-canvas { display: none; }
+            .about-glass { grid-template-columns: 1fr; padding: 32px; }
+            .grid-stats { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+            .footer-main { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            .grid-stats { grid-template-columns: 1fr; }
+            .footer-main { grid-template-columns: 1fr; }
+            .projects-top { flex-direction: column; align-items: flex-start; gap: 16px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Top Navigation Interface -->
     <header class="header">
         <div class="container nav-container">
             <div class="logo">
-                <div class="logo-icon"></div>
-                Stzy Creations
+                <div class="logo-mark"></div>
+                CursorReach
             </div>
             <nav class="nav-menu">
-                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">System</a>
                 <a href="#about-sec" class="nav-link">About</a>
-                <a href="#works-sec" class="nav-link">Works</a>
-                <a href="https://www.instagram.com/stzy.biraj?igsh=MXVjNzFvMGdmN2t6dg==" target="_blank" class="nav-link">Contact</a>
+                <a href="#works-sec" class="nav-link">Production</a>
             </nav>
-            <a href="https://www.instagram.com/stzy.biraj?igsh=MXVjNzFvMGdmN2t6dg==" target="_blank" class="btn btn-primary">Let's Connect ↗</a>
+            <a href="https://www.instagram.com/cursorreachstudio?igsh=MTRkbXFrbjExcWs3bQ==" target="_blank" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Connect ↗</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Futuristic Hero Section -->
     <section class="hero">
+        <div class="glow-orb" style="top: 10%; right: 20%;"></div>
         <div class="container hero-grid">
             <div class="hero-content">
-                <div class="hero-tag">Hey, I'm —</div>
-                <h1 class="hero-title"><span>Stzy</span> Creations</h1>
-                <p class="hero-desc">I design and build modern, responsive and AI-powered websites that bring ideas to life.</p>
+                <div class="hero-tag">// Core System Active</div>
+                <h1 class="hero-title">Next-Gen <span>Digital</span> Architect.</h1>
+                <p class="hero-desc">We build ultra-high-performance web interfaces powered by intelligent aesthetics and modern tech stacks.</p>
                 <div class="hero-btns">
-                    <!-- Smooth Scroll Trigger Link -->
-                    <a href="#works-sec" class="btn btn-primary">View My Works ↗</a>
-                    <!-- Instagram Redirect Link -->
-                    <a href="https://www.instagram.com/stzy.biraj?igsh=MXVjNzFvMGdmN2t6dg==" target="_blank" class="btn btn-outline">Let's Connect ↗</a>
-                </div>
-                <div class="tools-box">
-                    <p class="tools-title">Building with AI & cutting-edge tools</p>
-                    <div class="tools-row">
-                        <div class="tool-icon">🤖</div>
-                        <div class="tool-icon">✨</div>
-                        <div class="tool-icon">💻</div>
-                        <div class="tool-icon">🎨</div>
-                    </div>
+                    <a href="#works-sec" class="btn btn-primary">View Portfolio</a>
+                    <a href="https://www.instagram.com/cursorreachstudio?igsh=MTRkbXFrbjExcWs3bQ==" target="_blank" class="btn btn-secondary">Initialize Link ↗</a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="glowing-s">S</div>
+            <div class="hero-canvas">
+                <div class="tech-matrix">
+                    <div class="tech-core"></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- About Me Section -->
+    <!-- About Interface Section -->
     <section class="about" id="about-sec">
+        <div class="glow-orb" style="bottom: 10%; left: 10%; background: var(--secondary);"></div>
         <div class="container">
-            <div class="about-card">
-                <div class="about-img-box">
-                    <div class="avatar">🔮</div>
-                    <div class="status-badge">
-                        <div class="status-dot"></div>
-                        Available for projects
-                    </div>
+            <div class="about-glass">
+                <div class="about-text">
+                    <div class="about-heading-mini">01 // Identity</div>
+                    <h2>Crafting Intelligence & Creative Execution</h2>
+                    <p>CursorReach is a premium design and code pipeline focused on engineering ultra-responsive, immersive web layers. By combining vector aesthetics with modular JS logic, we deliver high-retention digital assets tailored for modern business ecosystems.</p>
+                    <a href="https://www.instagram.com/cursorreachstudio?igsh=MTRkbXFrbjExcWs3bQ==" target="_blank" class="btn btn-secondary">Query Profile ↗</a>
                 </div>
-                <div class="about-main">
-                    <div class="about-tag">About Me</div>
-                    <h2 class="about-title">Crafting Digital Experiences with <span>AI & Creativity</span></h2>
-                    <p class="about-desc">I'm a digital creator who leverages AI tools to design, build and deliver exceptional websites. From concept to deployment, I focus on clean design, smooth animations and user experience.</p>
-                    <a href="https://www.instagram.com/stzy.biraj?igsh=MXVjNzFvMGdmN2t6dg==" target="_blank" class="btn btn-outline">Know More About Me ↗</a>
-                </div>
-                <div class="stats-list">
-                    <div class="stat-item">
-                        <div class="stat-icon">📁</div>
-                        <div class="stat-info">
-                            <h4>20+</h4>
-                            <p>Projects Completed</p>
-                        </div>
+                <div class="grid-stats">
+                    <div class="stat-card">
+                        <h3>20+</h3>
+                        <p>Deployments</p>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">😊</div>
-                        <div class="stat-info">
-                            <h4>15+</h4>
-                            <p>Happy Clients</p>
-                        </div>
+                    <div class="stat-card">
+                        <h3>15+</h3>
+                        <p>Global Partners</p>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-icon">⏳</div>
-                        <div class="stat-info">
-                            <h4>2+</h4>
-                            <p>Years of Experience</p>
-                        </div>
+                    <div class="stat-card">
+                        <h3>A+</h3>
+                        <p>Core Vitals</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Projects Section -->
+    <!-- Production Grid Section -->
     <section class="projects" id="works-sec">
         <div class="container">
-            <div class="projects-header">
-                <div>
-                    <h2 class="section-title">Featured Projects</h2>
-                </div>
-                <a href="https://www.instagram.com/stzy.biraj?igsh=MXVjNzFvMGdmN2t6dg==" target="_blank" class="btn btn-outline">View All Works ↗</a>
+            <div class="projects-top">
+                <h2>Selected Builds</h2>
+                <a href="https://www.instagram.com/cursorreachstudio?igsh=MTRkbXFrbjExcWs3bQ==" target="_blank" class="btn btn-secondary">View Registry ↗</a>
             </div>
             <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">Elevate Your Online Presence<div class="project-badge">AI Website</div></div>
-                    <div class="project-body">
-                        <h3>NeuroFlow Dashboard</h3>
-                        <p>Premium UI layout elements built with precision mechanics.</p>
+                <div class="project-node">
+                    <div class="node-preview">NEUROFLOW // INTERFACE<div class="node-badge node-tag">AI App</div></div>
+                    <div class="node-content">
+                        <h3>NeuroFlow Analytics</h3>
+                        <p>Predictive predictive dashboard engine crafted with clean, glassmorphic layout elements.</p>
                     </div>
                 </div>
-                <div class="project-card">
-                    <div class="project-img">Creative Studio Solutions<div class="project-badge">AI Website</div></div>
-                    <div class="project-body">
+                <div class="project-node">
+                    <div class="node-preview">AETHER // CANVAS<div class="node-badge node-tag">E-Commerce</div></div>
+                    <div class="node-content">
                         <h3>Aether Apparel Studio</h3>
-                        <p>Luxury immersive apparel experience optimizing visual core metrics.</p>
+                        <p>Luxury native storefront utilizing canvas filter tech and custom lazy load layers.</p>
                     </div>
                 </div>
-                <div class="project-card">
-                    <div class="project-img">Invest Smarter, Grow Better<div class="project-badge">AI Website</div></div>
-                    <div class="project-body">
+                <div class="project-node">
+                    <div class="node-preview">VIVID // PROTOCOL<div class="node-badge node-tag">Web Platform</div></div>
+                    <div class="node-content">
                         <h3>Vivid Nexus Platform</h3>
-                        <p>Interactive display network built completely with native assets.</p>
+                        <p>High frame-rate display matrix optimized with absolute observer transition methods.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Terminal Footer -->
     <footer class="footer">
-        <div class="container footer-grid">
-            <div class="footer-brand">
-                <div class="logo">Stzy Creations</div>
-                <p>Designing and building modern websites with the power of AI to help businesses grow and stand out.</p>
+        <div class="container footer-main">
+            <div class="footer-info">
+                <div class="logo"><div class="logo-mark"></div>CursorReach</div>
+                <p>Engineering premium web logic and intelligent design mechanics.</p>
             </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
+            <div class="footer-group">
+                <h4>Navigation</h4>
                 <ul class="footer-links">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#about-sec">About</a></li>
-                    <li><a href="#works-sec">Works</a></li>
+                    <li><a href="#">System Top</a></li>
+                    <li><a href="#about-sec">Identity</a></li>
+                    <li><a href="#works-sec">Production</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
-                <h4>Services</h4>
+            <div class="footer-group">
+                <h4>Capabilities</h4>
                 <ul class="footer-links">
-                    <li><a href="#">AI Website Development</a></li>
-                    <li><a href="#">UI/UX Design</a></li>
-                    <li><a href="#">Landing Pages</a></li>
+                    <li><a href="#">Neural UI Layouts</a></li>
+                    <li><a href="#">Core Web Optimization</a></li>
+                    <li><a href="#">Next-Gen Interaction</a></li>
                 </ul>
             </div>
-            <div class="footer-col">
-                <h4>Let's Connect</h4>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">Have a p
+   
